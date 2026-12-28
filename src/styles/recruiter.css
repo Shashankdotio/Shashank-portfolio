@@ -170,6 +170,9 @@
 }
 
 .rv-page {
+  /* The only thing that scrolls. Without this, the hidden link labels inside it
+     hang off the dialog instead, which then scrolls too and takes the bar along. */
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden auto;
