@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { PANELS } from "./components/panels";
 import { RecruiterButton } from "./components/recruiter/RecruiterButton";
@@ -163,6 +164,7 @@ export default function App() {
       )}
 
       {showRecruiter && <RecruiterView leaving={recruiterLeaving} onClose={close} />}
+      <Analytics />
     </div>
   );
 }
