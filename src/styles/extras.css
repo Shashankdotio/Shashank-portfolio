@@ -1,0 +1,201 @@
+/* ---- Tutorial tip: a small notification, gone in a few seconds ---- */
+.tip-area {
+  position: absolute;
+  top: calc(4.75rem - clamp(1.25rem, 5vh, 3.25rem)); /* clears the Recruiter View button */
+  right: 1.25rem;
+}
+.tip {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.7rem;
+  background: rgb(17 14 32 / 0.88);
+  border: 2px solid rgb(8 7 20 / 0.9);
+  box-shadow: inset 0 0 0 2px rgb(255 199 116 / 0.28);
+  color: var(--lantern);
+  font: 500 1.05rem / 1.2 var(--font-pixel);
+  text-shadow: none;
+  text-align: left;
+  white-space: nowrap;
+  animation: tip-in 0.55s var(--ease);
+}
+.tip img {
+  image-rendering: pixelated;
+}
+.tip[data-leaving] {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s ease-in, transform 0.4s ease-in;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* No free corner beside the title: sit just under it instead */
+@media (max-width: 1279px) {
+  .tip-area {
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: grid;
+    justify-items: center;
+    margin-top: 0.7rem;
+  }
+}
+@media (max-width: 620px) {
+  .tip {
+    padding-block: 0.35rem;
+    font-size: 0.98rem;
+  }
+  .tip img {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-height: 520px) {
+  .tip-area {
+    margin-top: 0.4rem;
+  }
+}
+
+/* ---- Credits sign ---- */
+.credits {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 0;
+  z-index: 84;
+  color: #2b1609;
+  font-family: var(--font-pixel);
+}
+.credits-sign {
+  position: relative;
+  display: block;
+  padding: 0 0 calc(0.95rem + var(--safe-bottom));
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+}
+/* The board, planted on its post */
+.credits-sign span {
+  position: relative;
+  display: block;
+  padding: 0.32rem 0.6rem 0.38rem;
+  background: var(--planks) 0 0 / 48px 48px;
+  image-rendering: pixelated;
+  border: 2px solid #3f2611;
+  box-shadow: inset 0 2px 0 rgb(255 230 180 / 0.3), 0 3px 8px rgb(8 7 24 / 0.45);
+  font: 500 0.95rem / 1.1 var(--font-pixel);
+  filter: brightness(0.82);
+  transition: filter 0.2s;
+}
+.credits-sign::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: 0;
+  width: 8px;
+  height: calc(1.1rem + var(--safe-bottom));
+  background: #4e3018;
+  border-inline: 2px solid #3f2611;
+}
+.credits-sign:hover span,
+.credits-sign[aria-expanded="true"] span {
+  filter: brightness(1.06);
+}
+.credits-sign:hover {
+  animation: sign-creak 0.7s ease-in-out;
+}
+@keyframes sign-creak {
+  30% {
+    transform: rotate(-2.4deg);
+  }
+  65% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.credits-board {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.25rem);
+  width: min(18.5rem, 100vw - 1.5rem);
+  padding: 0.8rem 0.95rem 0.85rem;
+  /* A wash over the grain, so its lines don't run through the words */
+  background: linear-gradient(rgb(196 150 94 / 0.78) 0 0), var(--planks) 0 0 / 64px 64px;
+  image-rendering: pixelated;
+  border: 3px solid #3f2611;
+  box-shadow: inset 0 2px 0 rgb(255 230 180 / 0.35), 0 10px 26px rgb(8 7 24 / 0.55);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.25;
+  animation: board-pop 0.28s var(--ease);
+}
+@keyframes board-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.credits-board dl > div + div {
+  margin-top: 0.55rem;
+}
+.credits-board dt {
+  font-size: 0.92rem;
+  color: #6b1f10;
+}
+.credits-board p {
+  margin-top: 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 2px solid rgb(63 38 17 / 0.55);
+  font-size: 0.92rem;
+}
+
+/* Where the hotbar takes the whole bottom edge, the sign hangs from the top */
+@media (max-width: 760px), (max-width: 839px) and (max-height: 520px) {
+  .credits {
+    top: 0;
+    bottom: auto;
+    left: 0.75rem;
+  }
+  .credits-sign {
+    min-height: 2.875rem;
+    padding: calc(0.85rem + var(--safe-top)) 0 0.4rem;
+    transform-origin: 50% 0;
+  }
+  .credits-sign::before {
+    left: 20%;
+    top: 0;
+    bottom: auto;
+    width: 60%;
+    height: calc(0.95rem + var(--safe-top));
+    background: none;
+    border-inline: 2px dashed #6b6779; /* two short chains */
+  }
+  .credits-board {
+    top: calc(100% + 0.15rem);
+    bottom: auto;
+  }
+}
+@media (max-height: 520px) {
+  .credits {
+    left: 0.5rem;
+  }
+  .credits-board {
+    width: min(27rem, 60vw);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.92rem;
+  }
+}
+
+/* Small landscape phones: the hotbar would cover the sound button */
+@media (max-width: 839px) and (max-height: 520px) {
+  .sound-toggle {
+    top: calc(0.35rem + var(--safe-top));
+    bottom: auto;
+  }
+}

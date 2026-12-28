@@ -1,0 +1,435 @@
+/* What goes inside the panels. */
+.about-intro {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+.about-intro p + p {
+  margin-top: 0.85rem;
+}
+.about-intro .polaroid-stack-shell {
+  width: 100%;
+  gap: 3.6rem; /* clears the lowest card in the fanned stack */
+}
+.about-intro .polaroid-stack-hint {
+  color: var(--panel-ink-soft);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.entry {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--panel-line);
+}
+.entries > .entry:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.entry-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.entry-head img {
+  flex: none;
+  object-fit: contain;
+}
+.bullets {
+  margin-top: 0.75rem;
+}
+.bullets li {
+  position: relative;
+  padding-left: 1.2rem;
+  max-width: 68ch;
+}
+.bullets li + li {
+  margin-top: 0.4rem;
+}
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--panel-accent);
+}
+
+details {
+  margin-top: 0.25rem;
+}
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--lantern);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: "";
+  width: 10px;
+  height: 2px;
+  margin-right: 0.6rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 2px 10px no-repeat,
+    currentColor;
+  box-sizing: content-box;
+  padding-block: 4px;
+  background-clip: border-box, content-box;
+}
+details[open] summary::before {
+  background: currentColor content-box;
+}
+details img {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  object-fit: cover;
+  margin: 0.25rem 0 0.9rem;
+}
+
+.skills > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.35rem 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--panel-line);
+}
+.skills > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.skills dt {
+  font-weight: 650;
+  color: var(--panel-accent);
+}
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+}
+
+.certs li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--panel-line);
+}
+.certs li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.cert-thumb {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.cert-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.25s;
+}
+.cert-thumb:hover img {
+  filter: brightness(1.12);
+}
+.cert-viewer {
+  margin: auto;
+  max-width: min(94vw, 62rem);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: center;
+}
+.cert-viewer::backdrop {
+  background: rgb(8 7 22 / 0.86);
+}
+.cert-viewer img {
+  display: block;
+  max-width: 100%;
+  max-height: 78dvh;
+  margin-inline: auto;
+}
+.cert-viewer button {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding-inline: 1.25rem;
+  border: 2px solid var(--line);
+  background: var(--night);
+  color: inherit;
+  font: 600 1rem var(--font-text);
+  cursor: pointer;
+}
+
+.projects {
+  display: grid;
+  gap: 0.9rem;
+}
+.project {
+  position: relative; /* the first link stretches over the card */
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.1rem;
+  padding: 1.1rem 1.2rem 0.55rem 1.1rem;
+  background: rgb(246 179 207 / 0.05);
+  border: 2px solid var(--panel-line);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.project:hover,
+.project:focus-within {
+  background: rgb(246 179 207 / 0.1);
+  border-color: rgb(246 179 207 / 0.5);
+}
+/* An inventory slot */
+.project-icon {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 4.25rem;
+  height: 4.25rem;
+  background: rgb(120 112 150 / 0.32);
+  border: 2px solid;
+  border-color: #0b0916 rgb(180 172 210 / 0.4) rgb(180 172 210 / 0.4) #0b0916;
+}
+.project-icon img {
+  image-rendering: pixelated;
+  transition: transform 0.35s var(--ease);
+}
+.project:hover .project-icon img,
+.project:focus-within .project-icon img {
+  transform: translateY(-4px);
+}
+.project h4 {
+  font: 500 1.3rem / 1.2 var(--font-pixel);
+  margin-bottom: 0.3rem;
+}
+.project .links a:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.project .links a:not(:first-child) {
+  position: relative;
+  z-index: 1;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0.45rem;
+}
+.tags li {
+  padding: 0.05rem 0.5rem 0.1rem;
+  border: 1px solid rgb(246 179 207 / 0.32);
+  color: var(--panel-accent);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.projects--small {
+  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+}
+.project--small {
+  gap: 0.8rem;
+  padding: 0.8rem 0.9rem 0.25rem 0.8rem;
+}
+.project--small .project-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.project--small .project-icon img {
+  width: 32px;
+  height: 32px;
+}
+.project--small h4 {
+  font-size: 1.12rem;
+  margin-bottom: 0.15rem;
+}
+.project--small p {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.project--small .tags {
+  margin: 0.5rem 0 0.1rem;
+}
+.project--small .tags li {
+  font-size: 0.8125rem;
+}
+.projects-all {
+  margin-top: 0.75rem;
+}
+
+/* Slides open to its natural height, whatever that is */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 0.42s var(--ease), opacity 0.3s ease-out, visibility 0s 0.42s;
+}
+.reveal > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.reveal[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition: grid-template-rows 0.42s var(--ease), opacity 0.35s ease-out 0.08s, visibility 0s;
+}
+/* Points revealed inside a role carry on from the ones already showing */
+.entry .reveal .bullets {
+  margin-top: 0.4rem;
+}
+
+/* A smaller cousin of the Enter World button */
+.more-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.875rem;
+  margin-top: 1.5rem;
+  scroll-margin-block: 1rem;
+  border: 2px solid #05050c;
+  background: #5b596a;
+  box-shadow:
+    inset 0 2px 0 #8d8b9c,
+    inset 0 -3px 0 #3d3b48;
+  color: #fff;
+  font: 500 1.15rem / 1 var(--font-pixel);
+  text-shadow: 0 2px 0 #2d2b36;
+  cursor: pointer;
+}
+.more-button:hover,
+.more-button:focus-visible {
+  background: #6e7fb4;
+  box-shadow:
+    inset 0 2px 0 #a9b8e6,
+    inset 0 -3px 0 #44507c;
+  color: #fff6c9;
+}
+.more-button svg {
+  transition: transform 0.35s var(--ease);
+}
+.more-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.resume .lead + p {
+  margin-top: 0.5rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: 1.35rem;
+  border: 2px solid var(--panel-border);
+  color: var(--panel-ink);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.button:hover {
+  border-color: var(--panel-ink);
+}
+.button--primary {
+  background: #c5343c;
+  border-color: #c5343c;
+  color: #fff;
+}
+.button--primary:hover {
+  background: #a9262f;
+  border-color: #a9262f;
+}
+
+.contact-intro {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+.contact-intro img {
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: cover;
+  border: 4px solid #3a2212;
+}
+.contact-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.75rem;
+  margin-inline: -0.75rem;
+  border-top: 2px solid var(--panel-line);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.contact-links a:hover {
+  background: rgb(43 24 11 / 0.45);
+}
+.contact-links strong {
+  font: 500 1.35rem / 1.2 var(--font-pixel);
+}
+.contact-links span {
+  color: var(--panel-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .project:not(.project--small) {
+    gap: 0.85rem;
+    padding: 0.9rem 0.9rem 0.4rem;
+  }
+  .project:not(.project--small) .project-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  .project:not(.project--small) .project-icon img {
+    width: 40px;
+    height: 40px;
+  }
+  .about-intro {
+    grid-template-columns: 1fr;
+  }
+  .about-intro .polaroid-stack-shell {
+    width: 10.5rem;
+    margin-inline: auto;
+  }
+  .skills > div {
+    grid-template-columns: 1fr;
+  }
+  .certs li {
+    grid-template-columns: 6.5rem 1fr;
+  }
+  .actions .button {
+    flex: 1 1 100%;
+  }
+  .contact-intro img {
+    width: 5rem;
+    height: 5rem;
+  }
+}

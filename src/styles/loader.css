@@ -1,0 +1,214 @@
+/* The way in: a loading screen, then a door. */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.75rem, 5vh, 3.25rem);
+  padding: 1.5rem;
+  text-align: center;
+  background-color: #0b0b18;
+  /* The classic dirt backdrop, lost in moonlight */
+  background-image:
+    radial-gradient(ellipse 70% 60% at 50% 42%, rgb(34 32 72 / 0.72), rgb(8 8 20 / 0.95) 78%),
+    var(--block-dirt);
+  background-size:
+    auto,
+    64px 64px;
+  image-rendering: pixelated;
+  transition: opacity 0.95s ease-in-out;
+}
+.loader[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-stage {
+  display: grid;
+  justify-items: center;
+  width: min(24rem, 100%);
+  min-height: 11.5rem;
+  align-content: start;
+  animation: stage-in 0.5s var(--ease);
+}
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.loader h2 {
+  font: 500 clamp(2rem, 1.6rem + 1.6vw, 2.75rem) / 1.1 var(--font-pixel);
+  color: var(--ink);
+}
+.loader p {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.loader-bar {
+  width: 100%;
+  height: 1.25rem;
+  margin-top: 1.35rem;
+  padding: 3px;
+  background: #05050c;
+  border: 2px solid #6d6a80;
+}
+.loader-bar span {
+  display: block;
+  height: 100%;
+  background: #6fae58;
+  transform-origin: left;
+  transition: transform 0.35s ease-out;
+}
+.loader .loader-percent {
+  font: 650 1.05rem / 1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-top: 0.8rem;
+}
+
+.loader-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 0.95rem var(--font-text);
+  cursor: pointer;
+}
+.loader-sound:hover {
+  color: var(--ink);
+}
+.loader-sound[aria-pressed="true"] {
+  color: var(--lantern);
+}
+
+/* A stone menu button: lit from above, pressed when pushed */
+.mc-button {
+  width: min(20rem, 100%);
+  min-height: 3.5rem;
+  margin-top: 1.5rem;
+  border: 2px solid #05050c;
+  background: #6c6a7a;
+  box-shadow:
+    inset 0 3px 0 #a5a3b4,
+    inset 0 -4px 0 #45434f;
+  color: #fff;
+  font: 500 1.5rem / 1 var(--font-pixel);
+  text-shadow: 0 2px 0 #35333e;
+  cursor: pointer;
+}
+.mc-button:hover,
+.mc-button:focus-visible {
+  background: #6e7fb4;
+  box-shadow:
+    inset 0 3px 0 #a9b8e6,
+    inset 0 -4px 0 #44507c;
+  color: #fff6c9;
+}
+.mc-button:active {
+  box-shadow:
+    inset 0 -2px 0 #a9b8e6,
+    inset 0 4px 0 #44507c;
+  padding-top: 4px;
+}
+
+/* ---- The block. Transform-only, so it keeps turning on the compositor even
+   while the main thread is busy building the garden. ---- */
+.loader-block {
+  --size: clamp(5.25rem, 15vh, 8rem);
+  display: grid;
+  justify-items: center;
+  perspective: 700px;
+  animation: block-float 3.6s ease-in-out infinite alternate;
+}
+.block {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  animation: block-turn 11s linear infinite;
+}
+.block i {
+  position: absolute;
+  inset: 0;
+  background: var(--block-side) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+}
+.block i:nth-child(3) {
+  transform: translateZ(calc(var(--size) / 2));
+}
+.block i:nth-child(4) {
+  transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+  filter: brightness(0.72);
+}
+.block i:nth-child(5) {
+  transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
+}
+.block i:nth-child(6) {
+  transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+  filter: brightness(0.72);
+}
+.block .block-top {
+  background-image: var(--block-top);
+  transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+  filter: brightness(1.15);
+}
+.block .block-bottom {
+  background-image: var(--block-dirt);
+  transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+  filter: brightness(0.5);
+}
+.block-shadow {
+  width: calc(var(--size) * 1.1);
+  height: calc(var(--size) * 0.22);
+  margin-top: calc(var(--size) * 0.42);
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+@keyframes block-turn {
+  from {
+    transform: rotateX(-26deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-26deg) rotateY(360deg);
+  }
+}
+@keyframes block-float {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-height: 520px) {
+  .loader {
+    grid-auto-flow: column;
+    gap: 3rem;
+  }
+  .loader-stage {
+    width: 19rem;
+  }
+  .loader-block {
+    --size: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+    transform: rotateX(-26deg) rotateY(38deg);
+  }
+  .loader-block {
+    animation: none;
+  }
+}

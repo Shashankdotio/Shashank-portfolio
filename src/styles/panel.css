@@ -1,0 +1,262 @@
+/* Panel shell. Restyle by changing the custom properties. */
+.panel {
+  --panel-bg: rgb(21 17 37 / 0.86);
+  --panel-border: rgb(246 179 207 / 0.28);
+  --panel-line: var(--line);
+  --panel-ink: var(--ink);
+  --panel-ink-soft: var(--ink-soft);
+  --panel-accent: var(--petal);
+  --panel-blur: 6px;
+  --panel-delay: 0.38s; /* lets the lid swing open first */
+
+  position: absolute;
+  top: calc(1.25rem + var(--safe-top));
+  right: 1.25rem;
+  bottom: calc(6.4rem + var(--safe-bottom));
+  width: min(41rem, 50vw);
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  border: 2px solid var(--panel-border);
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  backdrop-filter: blur(var(--panel-blur));
+  box-shadow: 0 24px 60px rgb(5 4 16 / 0.5);
+  animation: panel-in 0.6s var(--ease) var(--panel-delay) backwards;
+}
+.panel:focus {
+  outline: none;
+}
+.panel[data-leaving] {
+  animation: panel-out 0.24s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes panel-out {
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1rem 1rem 1.6rem;
+  border-bottom: 2px solid var(--panel-line);
+}
+.panel-header h2 {
+  flex: 1;
+  font: 500 1.9rem / 1.1 var(--font-pixel);
+}
+.panel-close {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 0;
+  background: none;
+  color: var(--panel-ink-soft);
+  cursor: pointer;
+}
+.panel-close:hover {
+  color: var(--panel-ink);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 1.6rem 2.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-border) transparent;
+  line-height: 1.6;
+}
+.panel-body p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.panel-body h3 {
+  margin: 2.5rem 0 1rem;
+  font: 500 1.4rem / 1.2 var(--font-pixel);
+  color: var(--panel-accent);
+}
+.panel-body > :first-child > h3:first-child,
+.panel-body > h3:first-child {
+  margin-top: 0;
+}
+.panel-body h4 {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.panel-body ul,
+.panel-body ol {
+  list-style: none;
+}
+.panel-body .meta {
+  color: var(--panel-ink-soft);
+  font-size: 0.9375rem;
+}
+.panel-body .lead {
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 550;
+}
+.panel-body img {
+  max-width: 100%;
+}
+
+.panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--lantern);
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+.panel-link:hover {
+  color: var(--ink);
+}
+.panel-body .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* ---- The contact board zooms out of its sign ---- */
+.panel--board {
+  --panel-bg: repeating-linear-gradient(#73482a 0 3.75rem, #6c4326 3.75rem 7.5rem);
+  --panel-border: #3a2212;
+  --panel-line: rgb(43 24 11 / 0.55);
+  --panel-ink: #fff3e2;
+  --panel-ink-soft: #f0d9bd;
+  --panel-blur: 0px;
+  --panel-delay: 0.1s;
+  bottom: auto;
+  top: 50%;
+  translate: 0 -56%;
+  max-height: calc(100dvh - 9rem);
+  border-width: 6px;
+  animation-name: board-in;
+  animation-duration: 0.75s;
+}
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: translate(
+        calc(var(--origin-x, 20vw) - 100vw + min(20.5rem, 25vw) + 1.25rem),
+        calc(var(--origin-y, 50vh) - 50vh)
+      )
+      scale(0.16);
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+/* ---- The resume is a short note, not a full page ---- */
+.panel--note {
+  --panel-delay: 0.7s;
+  width: min(29rem, 50vw);
+  top: 50%;
+  bottom: auto;
+  translate: 0 -56%;
+}
+
+/* ---- Small and portrait screens: a bottom sheet under the open object ---- */
+@media (max-width: 899px) {
+  .panel {
+    top: 27dvh;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: calc(6.4rem + var(--safe-bottom));
+    width: auto;
+    animation-name: sheet-in;
+  }
+  .panel[data-leaving] {
+    animation-name: sheet-out;
+  }
+  .panel--board,
+  .panel--note {
+    top: auto;
+    translate: none;
+    max-height: 66dvh;
+  }
+  .panel--board {
+    animation-name: board-in-small;
+  }
+  .panel-header {
+    padding: 0.6rem 0.5rem 0.6rem 1.1rem;
+  }
+  .panel-header h2 {
+    font-size: 1.6rem;
+  }
+  .panel-body {
+    padding: 1.2rem 1.1rem 2rem;
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+  @keyframes board-in-small {
+    from {
+      opacity: 0;
+      transform: translate(calc(var(--origin-x, 50vw) - 50vw), -30vh) scale(0.16);
+    }
+    25% {
+      opacity: 1;
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .panel {
+    bottom: calc(5rem + var(--safe-bottom));
+  }
+}
+
+/* Landscape phones: a side sheet, since there is no height to spare */
+@media (max-width: 899px) and (max-height: 559px) {
+  .panel,
+  .panel--board,
+  .panel--note {
+    top: 0.5rem;
+    bottom: 3.75rem;
+    left: auto;
+    right: 0.5rem;
+    width: min(28rem, 56vw);
+    max-height: none;
+  }
+}
+@media (max-height: 559px) and (min-width: 900px) {
+  .panel,
+  .panel--board,
+  .panel--note {
+    top: 0.5rem;
+    bottom: 3.75rem;
+    translate: none;
+    max-height: none;
+  }
+}

@@ -1,0 +1,265 @@
+/* The fixed scene and the few interface pieces that sit on it. */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* Unlike hidden, clip can't be scrolled by focus moving to something off-screen */
+  overflow: clip;
+}
+
+.world,
+.world-still,
+.world-still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.world-still img {
+  object-fit: cover;
+}
+
+/* Let a finger look around the scene without scrolling the page away */
+.world,
+.hotspot {
+  touch-action: pinch-zoom;
+}
+
+.world > :not(.world-still) {
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+.stage[data-ready] .world > :not(.world-still) {
+  opacity: 1;
+}
+
+.world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 80% at 50% 52%, transparent 60%, rgb(6 6 20 / 0.28));
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---- Title ---- */
+.title {
+  position: absolute;
+  top: calc(clamp(1.25rem, 5vh, 3.25rem) + var(--safe-top));
+  left: 0;
+  right: 0;
+  padding-inline: 1rem;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+  text-shadow: 0 1px 2px rgb(8 7 24 / 0.85), 0 2px 10px rgb(8 7 24 / 0.8), 0 4px 32px rgb(8 7 24 / 0.7);
+}
+.title h1 {
+  font: 500 clamp(2.4rem, 1.4rem + 3.1vw, 4.25rem) / 1 var(--font-pixel);
+  letter-spacing: 0.005em;
+}
+.title p {
+  margin-top: 0.7rem;
+  font: 500 clamp(1.1rem, 0.98rem + 0.45vw, 1.4rem) / 1.35 var(--font-pixel);
+  text-wrap: balance;
+}
+.stage[data-panel] .title {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* ---- Buttons over 3D objects ---- */
+.hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.hotspot:focus-visible {
+  outline-offset: 6px;
+}
+.hotspot-tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: 0.3rem 0.65rem 0.35rem;
+  background: rgb(17 14 32 / 0.88);
+  border: 2px solid rgb(246 179 207 / 0.35);
+  font: 500 1.05rem / 1 var(--font-pixel);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.18s ease-out, transform 0.3s var(--ease);
+}
+.hotspot[data-hovered] .hotspot-tag {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.hotspots[data-panel-open] .hotspot-tag {
+  opacity: 0;
+}
+
+/* ---- Hotbar ---- */
+.hotbar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1rem + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 90;
+}
+.hotbar ul {
+  display: flex;
+  list-style: none;
+  padding: 3px;
+  background: rgb(17 14 32 / 0.78);
+  border: 2px solid rgb(8 7 20 / 0.9);
+}
+.hotbar-slot {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.15rem;
+  width: 5.4rem;
+  height: 4rem;
+  border: 2px solid transparent;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.hotbar li + li .hotbar-slot {
+  box-shadow: inset 1px 0 0 rgb(246 179 207 / 0.12);
+}
+.hotbar-slot img,
+.panel-header img {
+  image-rendering: pixelated;
+}
+.hotbar-slot img {
+  transition: transform 0.35s var(--ease);
+}
+.hotbar-slot:hover {
+  color: var(--ink);
+  background: rgb(246 179 207 / 0.1);
+}
+.hotbar-slot:hover img {
+  transform: translateY(-3px);
+}
+.hotbar-slot[aria-current] {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: rgb(246 179 207 / 0.12);
+}
+.hotbar-slot:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---- Sound ---- */
+.sound-toggle {
+  position: absolute;
+  bottom: calc(1rem + var(--safe-bottom));
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 2px solid rgb(8 7 20 / 0.9);
+  background: rgb(17 14 32 / 0.78);
+  color: var(--ink-soft);
+  cursor: pointer;
+  z-index: 80;
+}
+.sound-toggle:hover,
+.sound-toggle[aria-pressed="true"] {
+  color: var(--lantern);
+}
+
+/* Narrow screens give the hotbar the whole bottom edge */
+@media (max-width: 899px) and (min-height: 521px) {
+  .sound-toggle {
+    top: calc(0.75rem + var(--safe-top));
+    right: 0.75rem;
+    bottom: auto;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 620px) {
+  .title {
+    top: calc(4.1rem + var(--safe-top));
+  }
+  .title h1 {
+    font-size: clamp(2.2rem, 11.2vw, 3rem);
+  }
+  .hotbar {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: calc(0.5rem + var(--safe-bottom));
+    transform: none;
+  }
+  .hotbar li {
+    flex: 1 1 auto; /* longer names get more room */
+    min-width: 2.75rem;
+  }
+  .hotbar-slot {
+    width: 100%;
+    height: 3.5rem;
+    font-size: 0.6875rem;
+  }
+  .hotbar-slot img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ---- Short landscape phones ---- */
+@media (max-height: 520px) {
+  .title {
+    top: calc(0.75rem + var(--safe-top));
+  }
+  .title h1 {
+    font-size: 1.9rem;
+  }
+  .title p {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+  }
+  .hotbar,
+  .sound-toggle {
+    bottom: calc(0.35rem + var(--safe-bottom));
+  }
+  .sound-toggle {
+    right: 0.5rem;
+  }
+  .hotbar-slot {
+    grid-auto-flow: column;
+    gap: 0.4rem;
+    width: auto;
+    height: 2.75rem;
+    padding-inline: 0.7rem;
+  }
+  .hotbar-slot img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
