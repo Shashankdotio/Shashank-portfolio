@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { getHover } from "../../lib/hover";
-import { createBlockMaterial, createGlowMaterial } from "../materials";
+import { CHEST_LIGHT, createBlockMaterial, createGlowMaterial } from "../materials";
 import { ease, spring } from "../motion";
 import { Interactive, Label } from "./Interactive";
 import { voiceLid } from "./lid";
@@ -18,7 +18,7 @@ export function Chest({ id, label, icon, spot, look, open, reducedMotion }) {
   const halo = useRef(null);
   const anim = useRef({ lid: { x: 0, v: 0 }, item: { x: 0, v: 0 }, time: 0, state: 0 });
 
-  const material = useMemo(() => createBlockMaterial(look, { emit: 0 }), [look]);
+  const material = useMemo(() => createBlockMaterial(look, { emit: 0, reflected: CHEST_LIGHT }), [look]);
   const itemMaterial = useMemo(() => createBlockMaterial(look, { cutout: true, wrap: 1 }), [look]);
   const itemMesh = useMemo(() => itemGeometry(icon), [icon]);
   const glow = useMemo(() => createGlowMaterial("#ffc46b", 0), []);
@@ -52,7 +52,7 @@ export function Chest({ id, label, icon, spot, look, open, reducedMotion }) {
   });
 
   return (
-    <Interactive id={id} spot={spot} hull={chestHull()} open={open} reducedMotion={reducedMotion} shadow={[1.7, 1.6, 1]}>
+    <Interactive id={id} spot={spot} hull={chestHull()} open={open} reducedMotion={reducedMotion} shadow={[1.7, 1.6, 1]} darkness={CHEST_LIGHT.shadow}>
       <mesh ref={body} geometry={chestBody()} material={material} />
       <mesh ref={lid} geometry={chestLid()} material={material} position={CHEST_HINGE} />
       <Label text={label} position={[0, 0.25, 0.485]} width={0.68} />

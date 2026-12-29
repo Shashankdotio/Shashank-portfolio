@@ -10,10 +10,10 @@ import { createLabelTexture } from "./models";
  * shadow, and a warm outline when hovered or focused. Pointer, touch and
  * keyboard input all arrive through the DOM button laid over it.
  */
-export function Interactive({ id, spot, hull, open, reducedMotion, shadow, children }) {
+export function Interactive({ id, spot, hull, open, reducedMotion, shadow, darkness, children }) {
   const outline = useRef(null);
   const outlineMaterial = useMemo(() => createOutlineMaterial(), []);
-  const shadowMaterial = useMemo(() => createContactShadowMaterial(), []);
+  const shadowMaterial = useMemo(() => createContactShadowMaterial(darkness), [darkness]);
 
   useFrame((_, delta) => {
     const u = outline.current.material.uniforms.uOpacity;

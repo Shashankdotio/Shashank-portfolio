@@ -9,6 +9,7 @@ import {
   Matrix4,
   RedFormat,
   ShaderMaterial,
+  Vector2,
   Vector3,
   Vector4,
 } from "three";
@@ -27,6 +28,18 @@ export const PALETTE = {
   bounce: "#4a4a35",
   moonlight: "#93a9ff",
   lamp: "#ffa552",
+};
+
+/**
+ * The chests face the visitor, away from the moon and most lanterns. This is
+ * the lantern light that would reach them back off the ground in front: soft,
+ * warm, stronger near a lantern. Raise the numbers gently; 0 switches it off.
+ */
+export const CHEST_LIGHT = {
+  color: "#ffbe85",
+  strength: 0.13, // on the front and lid, wherever the chest stands
+  nearLanterns: 0.08, // extra, in proportion to the lanterns close by
+  shadow: 0.7, // how dark the ground gets where a chest touches it
 };
 
 // How each surface answers light: [gloss, translucency, relief]
@@ -283,6 +296,10 @@ const blockFragment = /* glsl */ `
   uniform vec3 uMoonlight;
   uniform vec3 uLampColor;
   uniform vec3 uFog;
+  #ifdef REFLECTED
+    uniform vec3 uReflected;
+    uniform vec2 uReflect; // strength, and how much more near lanterns
+  #endif
   varying vec2 vUv;
   varying float vLayer;
   varying vec3 vTint;
@@ -369,6 +386,12 @@ const blockFragment = /* glsl */ `
         shine += uMoonlight * moonVis * pow(max(dot(N, normalize(uMoonRay + V)), 0.0), mix(6.0, 110.0, surface.x * surface.x)) * surface.x * 0.3;
       #endif
 
+    #ifdef REFLECTED
+      // From low in front and a little above, wrapping softly round the sides
+      float facing = max(dot(N, vec3(0.0, 0.5, 0.866)) * 0.8 + 0.2, 0.0);
+      light += uReflected * (uReflect.x + uReflect.y * min(lit.z, 2.0)) * facing * mix(vLight.x, 1.0, 0.3);
+    #endif
+
     light += vec3(1.0, 0.72, 0.42) * uHover * 0.5;
     vec3 color = albedo * light + shine;
     // Under 0.25 is a faint self-light (name plates); above it, a real flame
@@ -380,7 +403,7 @@ const blockFragment = /* glsl */ `
 `;
 
 /** The one material family behind terrain, trees, plants, chests and props. */
-export function createBlockMaterial(look, { cutout = false, prelit = false, wrap, emit = 1 } = {}) {
+export function createBlockMaterial(look, { cutout = false, prelit = false, wrap, emit = 1, reflected } = {}) {
   const material = new ShaderMaterial({
     vertexShader: blockVertex,
     fragmentShader: blockFragment,
@@ -390,12 +413,17 @@ export function createBlockMaterial(look, { cutout = false, prelit = false, wrap
       // Interpolating between vertices already softens foliage shadows
       ...(cutout && { CUTOUT: 1, MOON_TAPS: 1 }),
       ...(prelit && { PRELIT: 1 }),
+      ...(reflected && { REFLECTED: 1 }),
     },
     uniforms: {
       ...look.uniforms,
       uWrap: { value: wrap ?? (cutout ? 1 : 0) },
       uEmit: { value: emit },
       uHover: { value: 0 },
+      ...(reflected && {
+        uReflected: { value: new Color(reflected.color) },
+        uReflect: { value: new Vector2(reflected.strength, reflected.nearLanterns) },
+      }),
     },
   });
   material.userData.caster = cutout ? "cutout" : "solid";
@@ -799,8 +827,9 @@ export function createFireflyMaterial(look) {
 }
 
 /** Soft contact shadow under each interactive object. */
-export function createContactShadowMaterial() {
+export function createContactShadowMaterial(darkness = 0.62) {
   return new ShaderMaterial({
+    uniforms: { uDarkness: { value: darkness } },
     transparent: true,
     depthWrite: false,
     vertexShader: /* glsl */ `
@@ -811,10 +840,11 @@ export function createContactShadowMaterial() {
       }
     `,
     fragmentShader: /* glsl */ `
+      uniform float uDarkness;
       varying vec2 vUv;
       void main() {
         vec2 d = max(abs(vUv) * 2.0 - 0.42, 0.0) / 0.58;
-        gl_FragColor = vec4(0.01, 0.012, 0.03, 0.62 * pow(max(1.0 - length(d), 0.0), 1.6));
+        gl_FragColor = vec4(0.01, 0.012, 0.03, uDarkness * pow(max(1.0 - length(d), 0.0), 1.6));
       }
     `,
   });
